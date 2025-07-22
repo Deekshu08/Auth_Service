@@ -1,26 +1,30 @@
-
-import { Injectable } from '@nestjs/common';
-import { PassportStrategy } from '@nestjs/passport';
-import { Strategy, VerifyCallback } from 'passport-google-oauth20';
-import { ConfigService } from '@nestjs/config';
+import { Injectable } from "@nestjs/common";
+import { PassportStrategy } from "@nestjs/passport";
+import { Strategy, VerifyCallback } from "passport-google-oauth20";
+import { ConfigService } from "@nestjs/config";
 
 @Injectable()
-export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
+export class GoogleStrategy extends PassportStrategy(Strategy, "google") {
   constructor(private readonly configService: ConfigService) {
-    
     super({
-        clientID: process.env.GOOGLE_CLIENT_ID as string,
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-        callbackURL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:3000/auth/google/callback',
-        scope: ['email', 'profile'],
-      });
+      clientID:
+        (process.env.GOOGLE_CLIENT_ID as string) ||
+        "90203199642-rnaahrt91hb0c0udo5nkb5m03so38h8s.apps.googleusercontent.com",
+      clientSecret:
+        (process.env.GOOGLE_CLIENT_SECRET as string) ||
+        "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",
+      callbackURL:
+        process.env.GOOGLE_CALLBACK_URL ||
+        "http://localhost:3001/api/auth/google/callback",
+      scope: ["email", "profile"],
+    });
   }
 
   async validate(
     accessToken: string,
     refreshToken: string,
     profile: any,
-    done: VerifyCallback,
+    done: VerifyCallback
   ): Promise<any> {
     const { name, emails, photos } = profile;
     const user = {
